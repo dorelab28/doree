@@ -16,15 +16,15 @@ const PRODUCT_CATALOG = [
   {id:'mantecol', code:'M-01', name:'Mantecol', category:'Cookies XL', categoryId:'cookies', image:'assets/cream-updated-mantecol.webp', link:'cookies.html#cookies', description:'Centro de Mantecol con cubierta de Mantecol y chocolate.', texture:'Centro untuoso, cobertura sedosa y contraste de chocolate.', tastes:['toasted','creamy'], textures:['creamy'], cravings:['moderate','high'], priority:10},
   {id:'coco', code:'CO-01', name:'Coco', category:'Cookies XL', categoryId:'cookies', image:'assets/cream-updated-coco.webp', link:'cookies.html#cookies', description:'Centro de dulce de leche, masa de coco y vainilla, y cubierta de dulce de leche con coco.', texture:'Masa suave, centro denso y terminación granulada de coco.', tastes:['classic','creamy'], textures:['soft','mixed'], cravings:['low','moderate'], priority:11},
   {id:'limon', code:'L-01', name:'Limón', category:'Cookies XL', categoryId:'cookies', image:'assets/cream-updated-limon.webp', link:'cookies.html#cookies', description:'Centro de ganache de chocolate blanco con limón.', texture:'Centro fresco y cremoso, cobertura sedosa y final cítrico.', tastes:['fruit','creamy'], textures:['creamy','soft'], cravings:['low','moderate'], priority:12},
-  {id:'bar-frutilla', code:'F-01', name:'Doré Bar — Frutilla Doré', category:'Doré Bars', categoryId:'bars', image:'assets/dore-bar-frutilla.webp', link:'bars.html#catalogo-bars', description:'Chocolate negro, cookie de vainilla y jalea de frutilla.', texture:'La combinación de chocolate, cookie y jalea suma contraste en cada bocado.', tastes:['fruit'], textures:['mixed','crunch'], cravings:['moderate'], priority:13},
+  {id:'bar-frutilla', code:'F-01', name:'Doré Bar — Frutilla Doré', category:'Doré Bars', categoryId:'bars', image:'assets/dore-bar-frutilla.jpeg', link:'bars.html#catalogo-bars', description:'Chocolate negro, cookie de vainilla y jalea de frutilla.', texture:'La combinación de chocolate, cookie y jalea suma contraste en cada bocado.', tastes:['fruit'], textures:['mixed','crunch'], cravings:['moderate'], priority:13},
   {id:'bar-nutella', code:'N-01', name:'Doré Bar — Nutella', category:'Doré Bars', categoryId:'bars', image:'assets/dore-bar-nutella.jpeg', link:'bars.html#catalogo-bars', description:'Chocolate, cookie de chocolate y un centro de Nutella.', texture:'El centro de Nutella se combina con la cookie de chocolate.', tastes:['chocolate','creamy'], textures:['creamy','mixed'], cravings:['moderate','high'], priority:14},
-  {id:'bar-oreo', code:'O-01', name:'Doré Bar — Oreo', category:'Doré Bars', categoryId:'bars', image:'assets/dore-bar-oreo.webp', link:'bars.html#catalogo-bars', description:'Chocolate blanco y con leche, cookies de chocolate y Oreo.', texture:'El chocolate y las cookies de chocolate aportan una combinación de texturas.', tastes:['chocolate','creamy'], textures:['crunch','mixed'], cravings:['moderate','high'], priority:15},
+  {id:'bar-oreo', code:'O-01', name:'Doré Bar — Oreo', category:'Doré Bars', categoryId:'bars', image:'assets/dore-bar-oreo.jpeg', link:'bars.html#catalogo-bars', description:'Chocolate blanco y con leche, cookies de chocolate y Oreo.', texture:'El chocolate y las cookies de chocolate aportan una combinación de texturas.', tastes:['chocolate','creamy'], textures:['crunch','mixed'], cravings:['moderate','high'], priority:15},
   {id:'bar-pistacho', code:'P-02', name:'Doré Bar — Pistacho', category:'Doré Bars', categoryId:'bars', image:'assets/dore-bar-pistacho.jpeg', link:'bars.html#catalogo-bars', description:'Chocolate blanco, cookies de chocolate y relleno de pistacho.', texture:'Relleno de pistacho, chocolate y cookies en una misma fórmula.', tastes:['toasted','creamy'], textures:['creamy','crunch','mixed'], cravings:['moderate','high'], priority:16},
-  {id:'torta-personalizada', code:'A MEDIDA', name:'Torta personalizada', category:'Tortas', categoryId:'cakes', image:'assets/cake-argentina.webp', link:'tortas.html#tortas', description:'Una torta a medida: elegí tamaño, sabor, relleno y decoración con el laboratorio.', texture:'La textura y el sabor se terminan de definir según la fórmula que armes.', tastes:['chocolate','creamy','fruit','toasted','classic'], textures:['creamy','crunch','soft','mixed'], cravings:['low','moderate','high'], priority:17}
+  {id:'torta-personalizada', code:'A MEDIDA', name:'Torta personalizada', category:'Tortas', categoryId:'cakes', image:'assets/cake-argentina.png', link:'tortas.html#tortas', description:'Una torta a medida: elegí tamaño, sabor, relleno y decoración con el laboratorio.', texture:'La textura y el sabor se terminan de definir según la fórmula que armes.', tastes:['chocolate','creamy','fruit','toasted','classic'], textures:['creamy','crunch','soft','mixed'], cravings:['low','moderate','high'], priority:17}
 ];
 
 // Main catalog imagery is kept in sync with the cleaned product photos.
-const ANTOJO_IMAGE_OVERRIDES={'cadbury-frutilla':'assets/catalog-cadbury-clean.webp','pistacho-cookie':'assets/catalog-pistacho-clean.webp'};
+const ANTOJO_IMAGE_OVERRIDES={'cadbury-frutilla':'assets/catalog-cadbury-clean.png','pistacho-cookie':'assets/catalog-pistacho-clean.png'};
 PRODUCT_CATALOG.forEach(product=>{if(ANTOJO_IMAGE_OVERRIDES[product.id])product.image=ANTOJO_IMAGE_OVERRIDES[product.id]});
 
 const QUESTIONS = [
@@ -141,14 +141,14 @@ function renderProductImage(product){
   image.onload = () => { container.classList.add('is-ready'); container.setAttribute('aria-busy','false'); image.hidden = false; };
   image.onerror = () => { container.setAttribute('aria-busy','false'); empty.hidden = false; };
   image.alt = `${product.name}, producto Doré Lab`;
-  window.doreSetImage(image, product.image);
+  image.src = product.image;
   if(image.complete && image.naturalWidth) image.onload();
 }
 
 function renderAlternatives(alternatives){
   const section = bySelector('[data-alternatives-section]');
   section.hidden = alternatives.length === 0;
-  bySelector('[data-alternatives]').innerHTML = alternatives.map(({product}) => `<article class="antojo-alternative"><img src="${product.image}" ${window.doreImageAttributes(product.image)} alt="${product.name}"><div><small>${product.category.toUpperCase()}</small><b>${product.name}</b><a href="${product.link}">Ver producto →</a></div></article>`).join('');
+  bySelector('[data-alternatives]').innerHTML = alternatives.map(({product}) => `<article class="antojo-alternative"><img src="${product.image}" alt="${product.name}" loading="lazy"><div><small>${product.category.toUpperCase()}</small><b>${product.name}</b><a href="${product.link}">Ver producto →</a></div></article>`).join('');
 }
 
 function renderAnswerSummary(){

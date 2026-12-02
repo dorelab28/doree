@@ -227,7 +227,7 @@
   function cartPayload() {
     const estimate = quote();
     const details = STEPS.map(step => `${step.summaryLabel}: ${selectionLabel(step)}`);
-    return { title: 'Torta Doré Lab personalizada', details, total: estimate.total, priceStatus: estimate.total === null ? 'A cotizar' : null, image: 'assets/cake-passion.webp' };
+    return { title: 'Torta Doré Lab personalizada', details, total: estimate.total, priceStatus: estimate.total === null ? 'A cotizar' : null, image: 'assets/cake-passion.png' };
   }
 
   function addToCart() {
