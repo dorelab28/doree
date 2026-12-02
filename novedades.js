@@ -10,7 +10,7 @@ const NEWS_ITEMS = [
     category: 'Tortas personalizadas',
     description: 'Una creación de chocolate terminada con frutos rojos, picos de crema y velas para celebrar.',
     date: null,
-    image: 'assets/novedad-torta-chocolate-frutos-rojos.jpeg',
+    image: 'assets/novedad-torta-chocolate-frutos-rojos.webp',
     alt: 'Torta de chocolate con crema, frutos rojos y velas',
     link: 'tortas.html',
     linkLabel: 'Ver tortas',
@@ -21,7 +21,7 @@ const NEWS_ITEMS = [
     category: 'Tortas',
     description: 'Base crocante, crema suave y una terminación fresca de frutos rojos.',
     date: null,
-    image: 'assets/novedad-cheesecake-frutos-rojos.jpeg',
+    image: 'assets/novedad-cheesecake-frutos-rojos.webp',
     alt: 'Cheesecake decorado con frutos rojos y hojas verdes',
     link: 'tortas.html',
     linkLabel: 'Conocer las tortas',
@@ -43,7 +43,7 @@ const NEWS_ITEMS = [
     category: 'Tortas',
     description: 'Capas de crema de chocolate y una decoración intensa de frutos rojos.',
     date: null,
-    image: 'assets/novedad-torta-cumple-frutos-rojos.jpeg',
+    image: 'assets/novedad-torta-cumple-frutos-rojos.webp',
     alt: 'Torta de chocolate decorada con frutos rojos en una mesa de festejo',
     link: 'tortas.html',
     linkLabel: 'Ver opciones',
@@ -54,7 +54,7 @@ const NEWS_ITEMS = [
     category: 'Cookies',
     description: 'Galletita de vainilla, centro cremoso de pistacho, chips blancos y pistachos.',
     date: null,
-    image: 'assets/catalog-pistacho-clean.png',
+    image: 'assets/catalog-pistacho-clean.webp',
     alt: 'Cookie XL de pistacho Doré Lab',
     link: 'cookies.html',
     linkLabel: 'Ver cookies',
@@ -76,7 +76,7 @@ const NEWS_ITEMS = [
     category: 'Proceso',
     description: 'Parte del trabajo que hay detrás de cada producción en el laboratorio.',
     date: null,
-    image: 'assets/lab-process.jpeg',
+    image: 'assets/lab-process.webp',
     alt: 'Proceso de elaboración en Doré Lab',
     link: 'https://instagram.com/dore_lab',
     linkLabel: 'Seguir el proceso',
@@ -125,7 +125,7 @@ function createNewsCard(item) {
   const media = document.createElement('div');
   media.className = 'dore-news-card-media';
   const image = document.createElement('img');
-  image.src = item.image;
+  window.doreSetImage(image, item.image);
   image.alt = item.alt;
   image.loading = 'lazy';
   image.decoding = 'async';

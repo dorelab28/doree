@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -8,16 +8,21 @@
   <title>Doré Lab | Cookies XL</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="v2.css">
+  <script src="assets/image-dimensions.js" defer></script>
   <script src="public-prices.js" defer></script>
   <script src="app.js" defer></script>
   <script src="shop-experience.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
 <body class="page-cookies">
   <div class="announcement">🧪 Envío gratis superando $30.000 · Envíos a CABA y Gran Buenos Aires · Retiros en Tigre y Caseros</div>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Doré Lab, inicio">
-      <img src="assets/logo.png" alt="Doré Lab, cocinero y pastelera">
+      <img src="assets/logo.webp" alt="Doré Lab, cocinero y pastelera" width="1024" height="1024" loading="lazy" decoding="async">
       <span><b>doré lab</b><small>dulces experimentos</small></span>
     </a>
     <nav aria-label="Navegación principal">
@@ -56,7 +61,7 @@
         </div>
       </div>
       <div class="hero-visual hero-photo">
-        <img src="assets/cookies-xl-surtidas.jpeg" alt="Selección de cookies XL Doré Lab recién horneadas">
+        <img src="assets/cookies-xl-surtidas.jpeg" alt="Selección de cookies XL Doré Lab recién horneadas" width="900" height="1600" loading="eager" decoding="async" fetchpriority="high">
         <div class="hero-label"><small>NUEVA HORNEADA</small><b>Doce fórmulas para probar</b><a href="#cookies">Explorar →</a></div>
         <div class="float-badge">Hechas hoy<br><b>para vos</b></div>
       </div>
@@ -130,7 +135,7 @@
     </section>
 
     <section class="boxes section" id="boxes">
-      <div class="boxes-photo"><img src="assets/box-real.jpeg" alt="Box Doré Lab abierta con cookies surtidas"></div>
+      <div class="boxes-photo"><img src="assets/box-real.webp" alt="Box Doré Lab abierta con cookies surtidas" width="3024" height="4032" loading="lazy" decoding="async"></div>
       <div class="boxes-copy">
         <p class="eyebrow">Promos de laboratorio</p>
         <h2>Diseñá tu propia dosis.</h2>
@@ -228,7 +233,7 @@
     </section>
 
     <section class="story section" id="nosotros">
-      <div class="story-logo"><img src="assets/logo.png" alt="Avatares de los creadores de Doré Lab"></div>
+      <div class="story-logo"><img src="assets/logo.webp" alt="Avatares de los creadores de Doré Lab" width="1024" height="1024" loading="lazy" decoding="async"></div>
       <div class="story-copy">
         <p class="eyebrow">Conocé a los científicos</p>
         <h2>Una pareja, un horno<br>y muchas buenas ideas.</h2>
@@ -252,7 +257,7 @@
   </main>
 
   <footer>
-    <div class="footer-brand"><img src="assets/logo.png" alt=""><p>Dulces experimentos,<br>hechos con amor.</p></div>
+    <div class="footer-brand"><img src="assets/logo.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async"><p>Dulces experimentos,<br>hechos con amor.</p></div>
     <div><b>Explorá</b><a href="cookies.html">Cookies XL</a><a href="tortas.html">Tortas personalizadas</a></div>
     <div><b>Contacto</b><a href="https://wa.me/5491135231567" target="_blank" rel="noreferrer">WhatsApp</a><a href="https://instagram.com/dore_lab" target="_blank" rel="noreferrer">@dore_lab</a></div>
     <small>© 2026 Doré Lab · Experimento aprobado</small>
@@ -290,7 +295,7 @@
   <dialog class="product-modal" data-product-modal>
     <button class="modal-close" type="button" data-close-product aria-label="Cerrar">×</button>
     <div class="product-gallery">
-      <img data-detail-main src="" alt="">
+      <img data-detail-main src="" alt="" width="600" height="600" loading="lazy" decoding="async">
       <div class="product-gallery-thumbs" data-detail-thumbs aria-label="Más fotos del producto"></div>
       <div class="product-photo-note">
         <small>IMAGEN PRINCIPAL</small>

@@ -13,23 +13,41 @@
     toggle.setAttribute('aria-expanded', 'false');
     toggle.innerHTML = '<span></span><span></span><span></span>';
     header.insertBefore(toggle, actions);
-    toggle.addEventListener('click', () => {
-      const open = header.classList.toggle('is-mobile-menu-open');
+    let lockedScroll = 0;
+    const setMenuOpen = open => {
+      header.classList.toggle('is-mobile-menu-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      if (open) {
+        lockedScroll = window.scrollY;
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${lockedScroll}px`;
+        document.body.style.width = '100%';
+      } else {
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.width = '';
+        const root = document.documentElement, previousBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, lockedScroll);
+        root.style.scrollBehavior = previousBehavior;
+      }
+    };
+    toggle.addEventListener('click', () => {
+      setMenuOpen(!header.classList.contains('is-mobile-menu-open'));
     });
     nav.addEventListener('click', event => {
       if (!event.target.closest('a')) return;
-      header.classList.remove('is-mobile-menu-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Abrir menú');
+      setMenuOpen(false);
     });
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || !header.classList.contains('is-mobile-menu-open')) return;
-      header.classList.remove('is-mobile-menu-open');
-      toggle.setAttribute('aria-expanded', 'false');
+      setMenuOpen(false);
       toggle.focus();
     });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1050 && header.classList.contains('is-mobile-menu-open')) setMenuOpen(false);
+    }, { passive: true });
   });
 
   const filters = document.querySelector('[data-cookie-categories]');

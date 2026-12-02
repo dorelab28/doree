@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -8,16 +8,21 @@
   <title>El Laboratorio del Antojo | Doré Lab</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="v2.css">
   <link rel="stylesheet" href="laboratorio-del-antojo.css">
+  <script src="assets/image-dimensions.js" defer></script>
   <script src="laboratorio-del-antojo.js" defer></script>
   <script src="shop-experience.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
 <body class="page-antojo">
   <div class="announcement">🧪 Tu próxima obsesión está a cuatro preguntas de distancia</div>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Doré Lab, inicio">
-      <img src="assets/logo.png" alt="Doré Lab, cocinero y pastelera">
+      <img src="assets/logo.webp" alt="Doré Lab, cocinero y pastelera" width="1024" height="1024" loading="lazy" decoding="async">
       <span><b>doré lab</b><small>dulces experimentos</small></span>
     </a>
     <nav aria-label="Navegación principal">
@@ -49,7 +54,7 @@
           <span class="antojo-doodle arrow-one" aria-hidden="true">↗</span>
           <div class="antojo-specimen-card">
             <div class="antojo-specimen-top"><span>FÓRMULA DEL DÍA</span><b>APROBADA</b></div>
-            <div class="antojo-logo-orbit"><img src="assets/hero-avatar-lab.png" alt="Personajes del laboratorio Doré Lab"></div>
+            <div class="antojo-logo-orbit"><img src="assets/hero-avatar-lab.webp" alt="Personajes del laboratorio Doré Lab" width="941" height="1672" loading="lazy" decoding="async"></div>
             <div class="antojo-beaker" aria-hidden="true"><i></i><b></b><em></em></div>
             <p><strong>Una dosis hecha para vos.</strong><span>Analizamos el antojo, no la ciencia.</span></p>
           </div>
@@ -91,7 +96,7 @@
         <div class="antojo-result-card" data-result-card>
           <div class="antojo-result-image" data-result-image aria-busy="true">
             <span class="antojo-image-loading" aria-hidden="true">⚗</span>
-            <img data-result-photo src="" alt="" hidden>
+            <img data-result-photo src="" alt="" hidden width="600" height="600" loading="lazy" decoding="async">
             <div class="antojo-image-empty" data-result-image-empty hidden><b>Imagen no disponible</b><span>Podés conocer esta fórmula en el catálogo.</span></div>
             <span class="antojo-product-code" data-result-code></span>
           </div>
@@ -121,7 +126,7 @@
   </main>
 
   <footer>
-    <div class="footer-brand"><img src="assets/logo.png" alt=""><p>Dulces experimentos,<br>hechos con amor.</p></div>
+    <div class="footer-brand"><img src="assets/logo.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async"><p>Dulces experimentos,<br>hechos con amor.</p></div>
     <div><b>Explorá</b><a href="cookies.html">Cookies XL</a><a href="bars.html">Doré Bars</a><a href="budines.html">Budines</a><a href="tortas.html">Tortas personalizadas</a></div>
     <div><b>Contacto</b><a href="https://wa.me/5491135231567" target="_blank" rel="noreferrer">WhatsApp</a><a href="https://instagram.com/dore_lab" target="_blank" rel="noreferrer">@dore_lab</a></div>
     <small>© 2026 Doré Lab · Experimento aprobado</small>
