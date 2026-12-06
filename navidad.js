@@ -4,12 +4,13 @@
   const budinGrid = document.querySelector('[data-navidad-budines]');
   const panGrid = document.querySelector('[data-navidad-pan]');
   const galletitasGrid = document.querySelector('[data-navidad-galletitas]');
-  const holidayImages = {coco:'assets/navidad/cookie-coco.jpeg',nutella:'assets/navidad/cookie-nutella.jpeg',pistacho:'assets/navidad/cookie-pistacho.jpeg',redvelvet:'assets/navidad/cookie-red-velvet.jpeg'};
+  const holidayImages = {coco:'assets/navidad/cookie-coco.jpeg',nutella:'assets/navidad/cookie-nutella.jpeg',pistacho:'assets/navidad/cookie-pistacho.jpeg',redvelvet:'assets/navidad/cookie-red-velvet.jpeg','under-rainbow':'assets/navidad/cookie-granas.jpeg'};
   const safe = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
   function renderCookies() {
     if (!cookieGrid) return;
-    cookieGrid.innerHTML = window.DoreLabCatalog.cookies.map(product => {
+    const updatedCookieIds = new Set(Object.keys(holidayImages));
+    cookieGrid.innerHTML = window.DoreLabCatalog.cookies.filter(product => updatedCookieIds.has(product.id)).map(product => {
       const image = holidayImages[product.id] || product.image;
       return `<article class="navidad-card"><div class="navidad-card-image"><img src="${image}" alt="${safe(product.name)}, edición navideña Doré Lab" loading="lazy" decoding="async"><span>EDICIÓN NAVIDAD 2026</span></div><div class="navidad-card-body"><h3>${safe(product.name)}</h3><p>${safe(product.desc)}</p><div class="navidad-card-bottom"><b>${money(product.price)}</b><button type="button" data-add-cookie="${safe(product.id)}" aria-label="Agregar ${safe(product.name)} al carrito">Agregar</button></div></div></article>`;
     }).join('');
@@ -50,4 +51,21 @@
     if (budin) window.DoreLabCart?.addBudin(budin.dataset.addBudin, budinGrid.querySelector(`[data-navidad-budin-size="${budin.dataset.addBudin}"]`)?.value || 'chico');
   });
   document.addEventListener('budines:prices-updated', updateBudinPrices);
+  const santaButton = document.querySelector('[data-santa-sound]');
+  santaButton?.addEventListener('click', () => {
+    const status = document.querySelector('[data-santa-status]');
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      if (status) status.textContent = 'Este navegador no tiene voz disponible.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const santa = new SpeechSynthesisUtterance('¡Jo, jo, jo! ¡Feliz Navidad!');
+    santa.lang = 'es-AR';
+    santa.rate = 0.82;
+    santa.pitch = 0.72;
+    santa.onstart = () => { if (status) status.textContent = '¡Jo, jo, jo!'; };
+    santa.onend = () => { if (status) status.textContent = ''; };
+    santa.onerror = () => { if (status) status.textContent = 'No se pudo reproducir la voz.'; };
+    window.speechSynthesis.speak(santa);
+  });
 })();
