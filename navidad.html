@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b78">
+  <meta name="description" content="Proyecto Navidad Doré Lab: cookies, budines, pan dulces y galletitas artesanales para compartir.">
+  <title>Proyecto Navidad 2026 | Doré Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="v2.css">
+  <link rel="stylesheet" href="budines.css">
+  <link rel="stylesheet" href="navidad.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="budines-data.js" defer></script>
+  <script src="public-prices.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="shop-experience.js" defer></script>
+  <script src="navidad.js" defer></script>
+</head>
+<body class="page-navidad">
+  <div class="announcement">🎄 Edición Navidad 2026 · Horneados artesanales · Envíos a CABA y Gran Buenos Aires</div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Doré Lab, inicio"><img src="assets/logo.png" alt=""><span><b>doré lab</b><small>dulces experimentos</small></span></a>
+    <nav aria-label="Navegación principal"><a href="cookies.html">Cookies XL</a><a href="bars.html">Doré Bars</a><a href="budines.html">Budines</a><a href="navidad.html" aria-current="page">Proyecto Navidad</a><a href="index.html">Inicio</a><a href="entregas.html">Entregas</a></nav>
+    <div class="header-actions"><button class="cart-button" type="button" data-open-cart aria-label="Abrir carrito"><span>Orden</span><b data-cart-count>0</b></button></div>
+  </header>
+  <main>
+    <section class="navidad-hero">
+      <div class="navidad-hero-copy"><p class="eyebrow">DORÉ LAB PRESENTA · COLECCIÓN DE TEMPORADA</p><span class="navidad-stamp">EDICIÓN<br>NAVIDAD<br>2026</span><h1>Un diciembre<br>para <em>compartir.</em></h1><p>Una edición especial para compartir la magia de la Navidad. Recetas artesanales, coberturas generosas y pequeños detalles hechos en nuestro laboratorio.</p><a class="button primary" href="#coleccion">Explorar Proyecto Navidad</a><div class="navidad-proof"><span>✦ HECHO A MANO</span><span>✦ EDICIÓN LIMITADA</span><span>✦ DORÉ LAB</span></div></div>
+      <figure class="navidad-hero-image"><img src="assets/navidad/pan-dulces-surtidos.jpeg" alt="Pan dulces navideños de pistacho, Nutella y chips de chocolate" fetchpriority="high"><figcaption>Un regalo rico también es un momento compartido.</figcaption></figure>
+      <span class="navidad-sparkle sparkle-one" aria-hidden="true">✦</span><span class="navidad-sparkle sparkle-two" aria-hidden="true">✳</span>
+    </section>
+    <nav class="navidad-category-nav" id="coleccion" aria-label="Categorías de Proyecto Navidad"><a href="#cookies-navidad">Cookies navideñas</a><a href="#budines-navidad">Budines</a><a href="#pan-dulces">Pan dulces</a><a href="#galletitas">Galletitas navideñas</a></nav>
+    <section class="section navidad-section" id="cookies-navidad"><div class="section-heading"><div><p class="eyebrow">EXPEDIENTE 01 · EDICIÓN DE TEMPORADA</p><h2>Cookies navideñas</h2></div><p>Las mismas fórmulas Doré Lab, con la presentación festiva de esta edición. Elegí tu sabor de siempre y sumalo a la orden.</p></div><div class="navidad-cookie-banner"><img src="assets/navidad/cookies-surtidas.jpeg" alt="Cookies XL decoradas para Navidad" loading="lazy"><div><span>✦ Una edición especial</span><b>Tus cookies favoritas<br>se visten de fiesta.</b><p>Sabores, precios y productos del catálogo habitual, conectados con el mismo carrito.</p><img src="assets/navidad/cookie-granas.jpeg" alt="Cookie navideña con granas rojas y verdes" loading="lazy"></div></div><div class="navidad-grid" data-navidad-cookies></div></section>
+    <section class="section navidad-section navidad-budines" id="budines-navidad"><div class="section-heading"><div><p class="eyebrow">EXPEDIENTE 02 · CUATRO FÓRMULAS</p><h2>Budines</h2></div><p>Elegí sabor y presentación. Se mantienen los tamaños, descripciones y precios actuales del catálogo Doré Lab.</p></div><div class="navidad-grid" data-navidad-budines></div></section>
+    <section class="section navidad-section pan-dulces-section" id="pan-dulces"><div class="section-heading"><div><p class="eyebrow">EXPEDIENTE 03 · HORNEADOS PARA COMPARTIR</p><h2>Pan dulces</h2></div><p>Cuatro versiones artesanales para llevar a la mesa, regalar o abrir en el primer brindis.</p></div><div class="navidad-grid" data-navidad-pan></div><div class="navidad-videos"><div class="navidad-video-heading"><span>UNA MIRADA AL INTERIOR</span><h3>Así se ve cada fórmula por dentro.</h3></div><div class="navidad-video-grid"><figure><video controls playsinline preload="none" poster="assets/navidad/pan-dulce-chips.jpeg"><source src="assets/navidad/videos/pan-dulce-chips.mp4" type="video/mp4"></video><figcaption>Chips de chocolate</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/navidad/pan-dulce-nutella.jpeg"><source src="assets/navidad/videos/pan-dulce-nutella.mp4" type="video/mp4"></video><figcaption>Nutella</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/navidad/pan-dulce-pistacho.jpeg"><source src="assets/navidad/videos/pan-dulce-pistacho.mp4" type="video/mp4"></video><figcaption>Pistacho</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/navidad/pan-dulce-frutos-secos.jpeg"><source src="assets/navidad/videos/pan-dulce-frutos-secos.mp4" type="video/mp4"></video><figcaption>Frutos secos</figcaption></figure></div></div></section>
+    <section class="section navidad-section navidad-cookie-section" id="galletitas"><div class="section-heading"><div><p class="eyebrow">EXPEDIENTE 04 · PEQUEÑOS REGALOS</p><h2>Galletitas navideñas</h2></div><p>Bolsitas listas para regalar, poner en la mesa o compartir en familia.</p></div><div class="navidad-grid" data-navidad-galletitas></div><div class="navidad-gift-note"><span>✦</span><p>Cada bolsita indica claramente la cantidad de unidades para que elijas tu regalo favorito.</p></div></section>
+    <section class="navidad-order-cta"><p class="eyebrow">EL LABORATORIO ESTÁ EN MODO NAVIDAD</p><h2>¿Cuál llevamos<br><em>a tu mesa?</em></h2><p>Armá tu orden con tus clásicos Doré y las fórmulas de esta edición.</p><button class="button primary" type="button" data-open-cart>Ver mi orden</button></section>
+  </main>
+  <footer><div class="footer-brand"><img src="assets/logo.png" alt=""><p>Dulces experimentos,<br>hechos con amor.</p></div><div><b>Explorá</b><a href="cookies.html">Cookies XL</a><a href="budines.html">Budines</a><a href="navidad.html">Proyecto Navidad</a></div><div><b>Contacto</b><a href="https://wa.me/5491135231567" target="_blank" rel="noreferrer">WhatsApp</a><a href="https://instagram.com/dore_lab" target="_blank" rel="noreferrer">@dore_lab</a></div><small>© 2026 Doré Lab · Experimento aprobado</small></footer>
+  <aside class="drawer" data-cart-drawer aria-hidden="true" aria-label="Tu orden"><div class="drawer-head"><div><small>EXPEDIENTE DE COMPRA</small><h2>Tu orden</h2></div><button type="button" data-close-cart aria-label="Cerrar">×</button></div><div class="cart-items" data-cart-items></div><div class="cart-empty" data-cart-empty><span>⚗</span><b>Tu orden está vacía</b><p>Agregá una fórmula para comenzar.</p></div><div class="cart-footer" data-cart-footer><div class="cart-total"><span>Productos</span><b data-cart-subtotal>$0</b></div><div class="free-shipping-progress" data-free-shipping-progress><div class="free-shipping-progress-top"><span data-free-shipping-copy>Te faltan $30.000 para envío gratis.</span><b data-free-shipping-percent>0%</b></div><div class="free-shipping-track"><span data-free-shipping-bar></span></div><small>Meta de laboratorio: $30.000</small></div><label>Entrega o retiro<select data-delivery><option>Envío a domicilio</option><option>Retiro en Tigre</option><option>Retiro en Caseros</option></select></label><label data-postal-wrap>Código postal<input data-postal-code inputmode="numeric" autocomplete="postal-code" maxlength="8" placeholder="Ej: 1648 o C1425"></label><div class="shipping-box" data-shipping-box><span data-shipping-status>Ingresá tu código postal para calcular el envío.</span><b data-shipping-cost>$0</b></div><div class="cart-promo-box" data-cart-promo hidden></div><div class="cart-total final"><span>Total estimado</span><b data-cart-total>$0</b></div><button class="button whatsapp" type="button" data-checkout>Enviar pedido por WhatsApp</button><small>Los pesos son estimados. Confirmamos disponibilidad al recibir tu pedido.</small></div></aside><div class="overlay" data-overlay></div>
+  <a class="whatsapp-float" href="https://wa.me/5491135231567" target="_blank" rel="noreferrer" aria-label="Escribir a Doré Lab por WhatsApp">✆</a>
+</body>
+</html>
